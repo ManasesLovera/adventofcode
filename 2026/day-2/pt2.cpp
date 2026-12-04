@@ -11,7 +11,7 @@ std::unordered_map<char, short> keys = {
     {'v', 5}
 };
 
-std::string rearrange(std::string input) {
+void rearrange(std::string& input) {
 
     std::string r = "";
     std::string v = "";
@@ -44,7 +44,7 @@ std::string rearrange(std::string input) {
         }
     }
 
-    return r + v + b + g + y + o;
+    input = r + v + b + g + y + o;
 }
 
 int program(std::string input) {
@@ -52,7 +52,7 @@ int program(std::string input) {
     input = "r" + input;
     int result = 0;
 
-    input = rearrange(input);
+    rearrange(input);
 
     for (int i = 1; i < input.size(); i++) {
 
