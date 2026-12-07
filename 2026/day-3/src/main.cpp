@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <expected>
 #include <iostream>
 #include <print>
@@ -43,22 +44,21 @@ auto main() -> int {
 
     std::vector<std::vector<char>> grid = *matrix;
 
-    int count = 0;
     int rows = grid.size();
     int cols = grid[0].size();
 
-    for (int r = 0; r < rows; ++r) {
-        for (int c = 0; c < cols; ++c) {
+    long long count = 0;
 
-            if (grid[r][c] != '#') continue;
-
-            int maxd = std::min(rows - 1 - r, cols - 1 - c);
-
-            for (int d = 1; d <= maxd; ++d) {
-                if (grid[r][c + d] == '#' &&
-                grid[r + d][c] == '#' &&
-                grid[r + d][c + d] == '#') {
-                    ++count;
+    for (int s = 1; s < std::max(rows, cols); ++s) {
+        for (int r = 0; r + s < rows; ++r) {
+            for (int c = 0; c + s < cols; ++c) {
+                for (int t = 0; t < s; ++t) {
+                    if (grid[r][c + t]         == '#' &&
+                        grid[r + t][c + s]     == '#' &&
+                        grid[r + s][c + s - t] == '#' &&
+                        grid[r + s - t][c]     == '#') {
+                        ++count;
+                    }
                 }
             }
         }
