@@ -31,19 +31,40 @@ auto get_matrix(const fs::path& path)
 }
 
 auto main() -> int {
-    const auto input = get_matrix("input-example.txt");
+    const auto matrix = get_matrix("input.txt");
 
-    if (!input) {
-        std::println(std::cerr, "Error: {}", input.error());
+    if (!matrix) {
+        std::println(std::cerr, "Error: {}", matrix.error());
         return 1;
     }
 
     std::println("Advent of code day 3");
-    std::println("Input contains {} lines", input->size());
+    std::println("Input contains {} lines", matrix->size());
 
-    for (const auto& line : *input) {
-        std::println("{}", line);
+    std::vector<std::vector<char>> grid = *matrix;
+
+    int count = 0;
+    int rows = grid.size();
+    int cols = grid[0].size();
+
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
+
+            if (grid[r][c] != '#') continue;
+
+            int maxd = std::min(rows - 1 - r, cols - 1 - c);
+
+            for (int d = 1; d <= maxd; ++d) {
+                if (grid[r][c + d] == '#' &&
+                grid[r + d][c] == '#' &&
+                grid[r + d][c + d] == '#') {
+                    ++count;
+                }
+            }
+        }
     }
+
+    std::println("Result: {}", count);
 
     return 0;
 }
