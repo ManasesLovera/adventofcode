@@ -8,6 +8,28 @@
 
 namespace fs =  std::filesystem;
 
+auto get_matrix(const fs::path& path)
+    -> std::expected<std::vector<std::vector<char>>, std::string>
+{
+    std::ifstream file{path};
+
+    if (!file) {
+        return std::unexpected{
+            std::format("Failed to open {}", path.string())
+        };
+    }
+
+    std::vector<std::vector<char>> matrix;
+    std::string line;
+
+    while (std::getline(file, line)) {
+        std::vector<char> vector_line(line.begin(), line.end());
+        matrix.push_back(vector_line);
+    }
+
+    return matrix;
+}
+
 auto read_input(const fs::path& path)
     -> std::expected<std::vector<std::string>, std::string>
 {
